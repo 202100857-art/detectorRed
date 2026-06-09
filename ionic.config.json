@@ -1,0 +1,7 @@
+{
+  "name": "detectorRed",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

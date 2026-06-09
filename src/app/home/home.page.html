@@ -1,0 +1,157 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Luis Marte</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="container">
+
+    <div class="top-bar">
+
+      <div class="logo">
+  Luis Marte
+
+  <span class="subtitle">
+    Tarea 4
+  </span>
+</div>
+
+      <div
+        class="wifi-status"
+        [class.online]="isOnline"
+        [class.offline]="!isOnline">
+
+        {{ isOnline ? 'WiFi' : 'Offline' }}
+
+      </div>
+
+    </div>
+
+    <!-- Estado de red -->
+
+    <div class="card">
+
+      <h3>📶 Estado de Conectividad</h3>
+
+      <div class="row">
+
+        <span>Estado actual</span>
+
+        <strong
+          [class.online-text]="isOnline"
+          [class.offline-text]="!isOnline">
+
+          {{ isOnline ? 'En línea' : 'Sin conexión' }}
+
+        </strong>
+
+      </div>
+
+      <div class="row">
+
+        <span>Tipo de red</span>
+
+        <strong>
+
+          {{ isOnline ? 'WiFi' : 'Offline' }}
+
+        </strong>
+
+      </div>
+
+      <div class="row">
+
+        <span>Cambios pendientes</span>
+
+        <strong>{{ pendientes }}</strong>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+
+  <button
+    class="airplane-btn"
+    (click)="toggleModoAvion()">
+
+    {{
+      modoAvionSimulado
+      ? '✈️ Desactivar Modo Avión'
+      : '✈️ Activar Modo Avión'
+    }}
+
+  </button>
+
+</div>
+
+    <!-- Registro -->
+
+    <div class="card">
+
+      <h3>📝 Registro Offline</h3>
+
+      <input
+        type="text"
+        [(ngModel)]="nombre"
+        placeholder="Ingrese un nombre">
+
+      <button
+        class="save-btn"
+        (click)="guardarDato()">
+
+        Guardar Registro
+
+      </button>
+
+    </div>
+
+    <!-- Pendientes -->
+
+    <div class="card">
+
+      <h3>📂 Datos Pendientes</h3>
+
+      <div class="pending-counter">
+
+        {{ pendientes }} registros pendientes
+
+      </div>
+
+      <div
+        class="pending-item"
+        *ngFor="let item of datosPendientes">
+
+        <div>
+
+          <strong>{{ item.nombre }}</strong>
+
+        </div>
+
+        <small>
+
+          {{ item.fecha | date:'short' }}
+
+        </small>
+
+      </div>
+
+      <p *ngIf="pendientes === 0">
+
+        No existen registros pendientes.
+
+      </p>
+
+      <p *ngIf="pendientes > 0">
+
+        Los registros se sincronizarán automáticamente al recuperar la conexión.
+
+      </p>
+
+    </div>
+
+  </div>
+
+</ion-content>
